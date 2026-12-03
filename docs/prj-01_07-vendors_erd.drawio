@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="pAopKIknCL9FkL3mOpdL">
-    <mxGraphModel dx="1294" dy="903" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="822" dy="1109" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -22,7 +22,7 @@
         <mxCell id="wCd0ruxLyAYUPYSx93Ac-3" parent="wCd0ruxLyAYUPYSx93Ac-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontSize=15;fontColor=#1B1F24;fontFamily=Courier New;fontStyle=1" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;VendorName&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; VARCHAR(32)&lt;/span&gt;" vertex="1">
           <mxGeometry height="30" width="320" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="wCd0ruxLyAYUPYSx93Ac-30" parent="wCd0ruxLyAYUPYSx93Ac-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontSize=15;fontColor=#1B1F24;fontFamily=Courier New;fontStyle=1" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;CityZIP&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;VARCHAR(32)&lt;/span&gt;" vertex="1">
+        <mxCell id="wCd0ruxLyAYUPYSx93Ac-30" parent="wCd0ruxLyAYUPYSx93Ac-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontSize=15;fontColor=#1B1F24;fontFamily=Courier New;fontStyle=1" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;CityZIP&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/span&gt;(FK)&lt;span style=&quot;font-weight: 400;&quot;&gt; VARCHAR(32)&lt;/span&gt;" vertex="1">
           <mxGeometry height="30" width="320" y="90" as="geometry" />
         </mxCell>
         <mxCell id="wCd0ruxLyAYUPYSx93Ac-28" edge="1" parent="1" source="wCd0ruxLyAYUPYSx93Ac-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;strokeWidth=2;" target="wCd0ruxLyAYUPYSx93Ac-11">
