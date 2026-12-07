@@ -1,4 +1,5 @@
 .*
 !.gitignore
-*_runs/
+/*_runs/
 logs/
+__pycache__/
