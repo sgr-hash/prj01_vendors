@@ -3,15 +3,13 @@
 1. What Raw Data Looks Like
     - [Payments](#payments)
     - [Contracts](#contracts)
-    - [ZIP Codes](#zip-code)
     - [Business Calendar](#business-calendar)
 2. Cleaning the Data
 3. Normalizing the Data
 4. Denormalizing the Data
 
 ## Raw Data
-Data for this exercise is sourced from four different endpoints.
-Each endpoint yields a semi-structured JSON payload. This section describes, including any considerations around ingesting the data.
+This exercise uses three separate data sources.
 
 ### Socrata Open-Data API (SODA3)
 - [Documentation](https://dev.socrata.com/docs/queries/)
@@ -82,22 +80,23 @@ curl -X POST \
 ##### Fields
 | Field | Form | %Null | %Repeated | Purpose |
 |---|---|---|---|---|
-| `department_name` | Text | 60.63% | 99.99% | Name of city department responsible for payment |
-| `contract_number` | Text;<br>Several formats | - | 87.31% | Identifier for the associated contract |
-| `vendor_name`     | Text | - | 84.28% | Name of vendor receiving payment |
-| `amount`          | Decimal(12, 2);<br>May be negative | - | 48.32% | Dollar amount of the payment |
-| `check_date`      | Date Only | - | 99.75% | When check was issued for payment |
-| `voucher_number`  | Text | 24.37% | 33.74% | ??? |
+| `department_name` | Text | 60.61% | 100.00% | Name of city department responsible for payment |
+| `contract_number` | Text;<br>Several formats | - | 92.56% | Identifier for the associated contract |
+| `vendor_name`     | Text | - | 90.75% | Name of vendor receiving payment |
+| `amount`          | Decimal(12, 2);<br>May be negative | - | 57.63% | Dollar amount of the payment |
+| `check_date`      | Date Only | - | 100.00% | When check was issued for payment |
+| `voucher_number`  | Text | 24.36% | 17.74% | ??? |
 
 ##### Problems
 | Field | Problem | Step |
 |---|---|---|
+| `department_name` | Inconsistent naming convention with contract | Rename to `department` |
 | `contract_number` | 'DV' contracts have no associated contract | Replace with NULL |
 | `vendor_name` | Inconsistent usage of symbols | Replace all symbols with spaces |
 | `vendor_name` | Inconsistent spacing | Replace all whitespace with a single space |
 | `vendor_name` | Inconsistent names for the same vendor | ??? |
 | `amount` | Received as string | Read as a decimal number |
-| `check_date` | Some dates represented as only years | Store year separately, replace incomplete dates with NULL |
+| `check_date` | Some dates represented as only years | Store year separately, replace incomplete date with NULL |
 
 ### Contracts
 - [Endpoint](https://data.cityofchicago.org/api/v3/views/rsxa-ify5/query.json)
@@ -112,30 +111,35 @@ The documentation list the following special considerations:
 - Only blanket contracts (contracts for repeated purchases) have FMPS end dates. Standard contracts terminate upon completion and acceptance of all deliverables. These dates are tracked outside of FMPS.
 - Some contracts are modified to delete scope and money from a contract. These reductions are indicated by negative numbers in the Award Amount field of this dataset.
 
-#### Fields
+##### Fields
 | Field | Form | %Null | %Repeated | Purpose |
-|---|---|---|
-| `purchase_order_contract_number` | Text | - | 52.10% | Identifier for a contract |
-| `revision_number` | Integer | - | 90.53% | Identifier for a specific version of a contract |
-| `purchase_order_description` | Text;<br> May be null | 1.48% | 80.07% | Descriptive name of a contract |
-| `specification_number`           | Integer | 6.45% | 78.17% | ??? |
-| `contract_type`                  | Text;<br>20 distinct | 23.62% | 99.97% | One of 20 values |
-| `start_date`                     | Date only           | When the contract begins; may be null |
-| `end_date`                       | Date only           | When the contract ends; may be null |
-| `approval_date`                  | Date Only           | When the contract was approved |
-| `department`                     | Text                | City department responsible for this contract; may be null |
-| `award_amount`                   | Currency            | Total amount awarded for this contract; between -999 999. 99 |
-| `vendor_id`                      | Text                | Unique identifier of the vendor subject to this contract |
-| `vendor_name`                    | Text                | Name of the vendor subject to this contract; transitive dependency on vendor |
-| `address_1`                      | Text                | Street address of the vendor subject to this contract; transitive dependency on vendor; may be null |
-| `address_2`                      | Text                | Street address of the vendor subject to this contract; transitive dependency on vendor; may be null |
-| `city`                           | Text                | City of the vendor subject to this contract; transitive dependency on vendor |
-| `state`                          | Text                | State code of the vendor subject to this contract; transitive dependency on vendor |
-| `zip`                            | Integer             | ZIP code of the vendor subject to this contract; transitive dependency on vendor; may be null |
-| `procurement_type`               | Text                | One of 7 values; may be null |
+|---|---|---|---|---|
+| `purchase_order_contract_number` | Text | - | 70.12% | Identifier for a contract |
+| `revision_number` | Text | - | 90.64% | Identifier for a specific revision on a contract |
+| `purchase_order_description` | Text;<br> May be null | 1.48% | 88.33% | Descriptive name of a contract |
+| `specification_number` | Text | 6.45% | 84.39% | ??? |
+| `contract_type` | Text | 23.62% | 100.00% | Type of contract with optional subtype |
+| `procurement_type` | Text | 70.48% | 100.00% | ??? |
+| `department` | Text | 5.69% | 100.00% | City department responsible for contract |
+| `award_amount` | Decimal(15,2) | - | 66.32% | Amount added to contract on revision |
+| `vendor_id` | Text | - | 97.01% | ID of contracting vendor |
+| `vendor_name` | Text | - | 0.00% | 97.15% | Name of contracting vendor |
+| `address_1` | Text | 0.47% | 97.35% | First line of street address of contracting vendor |
+| `address_2` | Text | 89.44% | 98.07% | Second line of street address of contracting vendor |
+| `city` | Text | 0.54% | 99.82% | City of contracting vendor |
+| `state` | Text | 0.01% | 100.00% | State of contracting vendor |
+| `zip` | Text | 1.12% | 99.51% | ZIP Code of contracting vendor |
+| `start_date` | Date only | 35.00% | 97.83% | When contract begins |
+| `end_date` | Date only | 35.39% | 97.83% | When contract ends |
+| `approval_date` | Date only | 0.01% | 99.83% | When contract was approved |
+| `contract_pdf` | Text | 62.93% | 0.09% | URL to contract document |
 
-
-
+##### Problems
+| Field | Problem | Step |
+| `purchase_order_contract_number` | Inconsistent naming convention with payment | Rename to `contract_id` |
+| `department` | Inconsistent usage of symbols | Replace all symbols with spaces |
+| `department` | Inconsistent spacing | Replace all whitespace with a single space |
+| `department` | Inconsistent names for the same department | Remove variants of phrases |
 
 #### Example
 ##### Query
@@ -206,7 +210,29 @@ curl -X POST \
 ```
 
 ### ZIP Codes
-[https://tools.usps.com/zip-code-lookup.htm?lang=en]
+- [Source](https://www.unitedstateszipcodes.org/)
+
+This data is largely static and only available as a single large CSV. Because of this, the data cannot be sourced during ingestion and has been downloaded and cleaned beforehand. The cleaned data is located at [data/zip_code.csv].
+
+Cleaning steps taken are described below.
+
+##### Fields
+| Field | Form | Purpose |
+|---|---|---|
+| `zip` | Text | 5-digit identifier for a city or region |
+| `city` | Text | Primary city associated with a ZIP code |
+| `state` | Text | State associated with a ZIP code |
+
+##### Problems
+| Field | Problem | Step |
+| `zip` | Missing leading zeros | Format as a string with %05d |
+| `city` | Read as `primary_city`;<br>Inconsistent naming convention with contract | Rename to `city` |
+| `city` | Inconsistent case convention with contract | Convert to uppercase |
+| 12 more columns | Irrelevant data | Drop columns |
+
+In the future, I would prefer to source ZIP codes from the [USPS API](https://developers.usps.com/addressesv3) as another step during ingestion.
 
 ### Business Calendar
-Todo after we get the endpoint.
+- Sourced from private repository
+
+This data is largely static and only available as a single large CSV. Because of this, the data cannot be sourced during ingestion and has been downloaded and cleaned beforehand. The cleaned data is located at [data/business_calendar.csv].

@@ -1,0 +1,10 @@
+jupyterlab>=4.2
+ipykernel>=6.29
+
+python-dotenv>=1.2.4
+requests>=2.32
+
+numpy>=2.0
+pandas>=2.2,<4
+matplotlib
+sqlalchemy
